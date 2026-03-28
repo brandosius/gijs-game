@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dobbel Duel</title>
+  <link rel="stylesheet" href="dobbel-style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="hero panel">
+      <h1>Dobbel Duel</h1>
+      <p>Gooi om de beurt. Gooi je 1, dan verlies je de punten van die beurt. Druk op stop om je beurtpunten veilig te stellen. Wie als eerste 100 punten haalt wint.</p>
+    </section>
+
+    <section class="board">
+      <article class="panel player-card active" id="player1Card">
+        <span class="tag">Speler 1</span>
+        <h2 id="player1NameLabel">Speler 1</h2>
+        <div class="score-row">
+          <span>Totaal</span>
+          <strong id="player1Score">0</strong>
+        </div>
+        <div class="score-row current">
+          <span>Beurt</span>
+          <strong id="player1Turn">0</strong>
+        </div>
+      </article>
+
+      <section class="panel center-panel">
+        <div class="dice-wrap">
+          <div class="dice" id="diceFace">-</div>
+        </div>
+        <div class="message" id="message">Vul namen in en start het spel.</div>
+        <div class="controls">
+          <button id="rollButton" type="button" disabled>Gooi</button>
+          <button id="holdButton" type="button" disabled>Stop</button>
+        </div>
+      </section>
+
+      <article class="panel player-card" id="player2Card">
+        <span class="tag">Speler 2</span>
+        <h2 id="player2NameLabel">Speler 2</h2>
+        <div class="score-row">
+          <span>Totaal</span>
+          <strong id="player2Score">0</strong>
+        </div>
+        <div class="score-row current">
+          <span>Beurt</span>
+          <strong id="player2Turn">0</strong>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="overlay" id="setupOverlay">
+    <form class="dialog" id="setupForm">
+      <h2>Start nieuw spel</h2>
+      <label for="player1Name">Naam speler 1</label>
+      <input id="player1Name" name="player1Name" type="text" maxlength="20" value="Speler 1" required>
+      <label for="player2Name">Naam speler 2</label>
+      <input id="player2Name" name="player2Name" type="text" maxlength="20" value="Speler 2" required>
+      <button type="submit">Start</button>
+    </form>
+  </div>
+
+  <div class="overlay hidden" id="winnerOverlay">
+    <div class="dialog">
+      <h2 id="winnerText">Winnaar</h2>
+      <p>Speel nog een ronde.</p>
+      <button id="restartButton" type="button">Opnieuw</button>
+    </div>
+  </div>
+
+  <script src="dobbel-script.js"></script>
+</body>
+</html>

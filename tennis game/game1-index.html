@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Grand Prix</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <p class="eyebrow">Arcade F1</p>
+      <h1>Neon Grand Prix</h1>
+      <p class="intro">Rijd acht rondes, beheer je banden en brandstof, en duik op tijd de pitstraat in.</p>
+    </section>
+
+    <section class="hud" aria-label="Race informatie">
+      <div class="stat"><span class="label">Positie</span><strong id="position">1 / 6</strong></div>
+      <div class="stat"><span class="label">Ronde</span><strong id="lap">1 / 8</strong></div>
+      <div class="stat"><span class="label">Snelheid</span><strong id="speed">0 km/u</strong></div>
+      <div class="stat"><span class="label">Banden</span><strong id="tires">100%</strong></div>
+      <div class="stat"><span class="label">Brandstof</span><strong id="fuel">100%</strong></div>
+      <div class="stat"><span class="label">Boost</span><strong id="boost">Klaar</strong></div>
+      <div class="stat"><span class="label">Status</span><strong id="status">Race bezig</strong></div>
+    </section>
+
+    <section class="track-shell">
+      <canvas id="gameCanvas" width="1280" height="720" aria-label="F1 racebaan"></canvas>
+
+      <aside class="panel">
+        <h2>Controls</h2>
+        <p><kbd>↑</kbd> vooruit</p>
+        <p><kbd>↓</kbd> achteruit</p>
+        <p><kbd>←</kbd> links</p>
+        <p><kbd>→</kbd> rechts</p>
+        <p><kbd>B</kbd> eenmalige boost</p>
+        <p><kbd>9</kbd> ga naar kano-wedstrijd</p>
+        <p><kbd>U</kbd> alle andere auto's crashen</p>
+        <p><kbd>E</kbd> bovenkant</p>
+        <p><kbd>M</kbd> achterkant</p>
+        <p><kbd>C</kbd> voorkant</p>
+        <p><kbd>Spatie</kbd> pitstop op pitbalk</p>
+        <button id="boostBtn" type="button">Gebruik Boost</button>
+        <button id="restartBtn" type="button">Race opnieuw</button>
+      </aside>
+    </section>
+
+    <section class="footer-bar">
+      <div>
+        <span class="footer-label">Laatste pitstop</span>
+        <strong id="pitInfo">Nog geen pitstop</strong>
+      </div>
+      <div>
+        <span class="footer-label">Melding</span>
+        <strong id="message">Push nu en bouw een gat op.</strong>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gijs Game Overzicht</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #140a04;
+      --panel: rgba(45, 17, 5, 0.88);
+      --panel-border: #a54f10;
+      --text: #fff5dd;
+      --muted: #ffd38a;
+      --card: linear-gradient(180deg, #d96d18, #9d4207);
+      --card-alt: linear-gradient(180deg, #7d3510, #46200b);
+      --shadow: rgba(0, 0, 0, 0.34);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(255, 187, 92, 0.18), transparent 28%),
+        linear-gradient(180deg, #2f1304, var(--bg));
+      color: var(--text);
+    }
+
+    main {
+      width: min(1080px, calc(100vw - 28px));
+      margin: 0 auto;
+      padding: 32px 0 48px;
+    }
+
+    .hero {
+      padding: 28px;
+      border: 4px solid var(--panel-border);
+      border-radius: 24px;
+      background: var(--panel);
+      box-shadow: 0 18px 40px var(--shadow);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 3vw, 3.3rem);
+    }
+
+    p {
+      margin: 0;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .card {
+      display: block;
+      padding: 22px;
+      border-radius: 22px;
+      text-decoration: none;
+      color: inherit;
+      background: var(--card);
+      box-shadow: 0 16px 32px var(--shadow);
+      transition: transform 140ms ease, box-shadow 140ms ease;
+    }
+
+    .card:nth-child(even) {
+      background: var(--card-alt);
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 40px var(--shadow);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: #2a1205;
+      background: #ffd37b;
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.5rem;
+    }
+
+    .card p {
+      color: #fff0d0;
+    }
+
+    .path {
+      display: block;
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: #ffe7b6;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <h1>Game Overzicht</h1>
+      <p>Kies een game om direct te openen. Deze pagina staat in de hoofdmap van Gijs en werkt als simpele launcher voor alle beschikbare games.</p>
+    </section>
+
+    <section class="grid" aria-label="Beschikbare games">
+      <a class="card" href="./game1/index.html">
+        <span class="eyebrow">Beschikbaar</span>
+        <h2>Game 1</h2>
+        <p>Open de bestaande game in de map <strong>game1</strong>.</p>
+        <span class="path">./game1/index.html</span>
+      </a>
+
+      <a class="card" href="./dobbelspel/index.html">
+        <span class="eyebrow">Nieuw</span>
+        <h2>Dobbel Duel</h2>
+        <p>Gooi om de beurt, druk op stop om punten veilig te stellen en haal als eerste 100 punten.</p>
+        <span class="path">./dobbelspel/index.html</span>
+      </a>
+
+      <a class="card" href="./tennis%20game/index.html">
+        <span class="eyebrow">Nieuw</span>
+        <h2>Arcade Tennis</h2>
+        <p>Start de tennisgame met naamselectie, echte tennisscore en arcade controls.</p>
+        <span class="path">./tennis game/index.html</span>
+      </a>
+    </section>
+  </main>
+</body>
+</html>

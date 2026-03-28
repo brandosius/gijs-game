@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arcade Tennis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="panel score-panel">
+      <div class="score-block">
+        <span class="label" id="player1Label">Player 1</span>
+        <span class="value" id="player1Points">0</span>
+        <span class="games" id="player1Games">Games: 0</span>
+      </div>
+      <div class="score-block center-block">
+        <span class="label">Serve</span>
+        <span class="value" id="serverLabel">-</span>
+        <span class="hint">Spatiebalk om te serveren</span>
+      </div>
+      <div class="score-block">
+        <span class="label" id="player2Label">Player 2</span>
+        <span class="value" id="player2Points">0</span>
+        <span class="games" id="player2Games">Games: 0</span>
+      </div>
+    </section>
+
+    <section class="court-shell">
+      <canvas id="gameCanvas" width="1100" height="620" aria-label="Tennis game canvas"></canvas>
+      <div class="status-flash hidden" id="statusFlash"></div>
+    </section>
+
+    <section class="panel score-panel score-panel-bottom">
+      <div class="score-block">
+        <span class="label" id="player1LabelBottom">Player 1</span>
+        <span class="value" id="player1PointsBottom">0</span>
+        <span class="games" id="player1GamesBottom">Games: 0</span>
+      </div>
+      <div class="score-block center-block">
+        <span class="label">Stand</span>
+        <span class="value" id="pointSummary">0 - 0</span>
+        <span class="hint" id="serverLabelBottom">Serve: -</span>
+      </div>
+      <div class="score-block">
+        <span class="label" id="player2LabelBottom">Player 2</span>
+        <span class="value" id="player2PointsBottom">0</span>
+        <span class="games" id="player2GamesBottom">Games: 0</span>
+      </div>
+    </section>
+
+    <section class="controls panel">
+      <div>Player 1: pijltje omhoog / pijltje omlaag</div>
+      <div>Player 2: A / Z als de naam niet `computer` is</div>
+    </section>
+  </main>
+
+  <div class="overlay" id="startOverlay">
+    <form class="dialog" id="startForm">
+      <h1>Arcade Tennis</h1>
+      <p>Voer namen in. Als speler 2 exact `computer` heet, speelt de computer mee.</p>
+      <label for="player1Name">Naam speler 1</label>
+      <input id="player1Name" name="player1Name" type="text" maxlength="20" value="Player 1" required>
+      <label for="player2Name">Naam speler 2</label>
+      <input id="player2Name" name="player2Name" type="text" maxlength="20" value="computer" required>
+      <button type="submit">Start wedstrijd</button>
+    </form>
+  </div>
+
+  <div class="overlay hidden" id="winnerOverlay">
+    <div class="dialog">
+      <h2 id="winnerText">Winnaar</h2>
+      <p>Druk op de knop om opnieuw te spelen.</p>
+      <button id="restartButton" type="button">Nieuwe wedstrijd</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
