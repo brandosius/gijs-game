@@ -438,6 +438,10 @@ function startGame(player1Name, player2Name) {
   clampPlayersToCourt();
 }
 
+function restartCurrentMatch() {
+  startGame(state.player1Name, state.player2Name);
+}
+
 document.addEventListener("keydown", (event) => {
   if (event.key === " ") {
     event.preventDefault();
@@ -467,10 +471,21 @@ startForm.addEventListener("submit", (event) => {
 });
 
 restartButton.addEventListener("click", () => {
-  startOverlay.classList.remove("hidden");
-  winnerOverlay.classList.add("hidden");
+  restartCurrentMatch();
   hideStatusFlash();
 });
+
+restartButton.addEventListener("touchend", (event) => {
+  event.preventDefault();
+  restartCurrentMatch();
+  hideStatusFlash();
+}, { passive: false });
+
+restartButton.addEventListener("pointerup", (event) => {
+  event.preventDefault();
+  restartCurrentMatch();
+  hideStatusFlash();
+}, { passive: false });
 
 updateScoreboard();
 render();

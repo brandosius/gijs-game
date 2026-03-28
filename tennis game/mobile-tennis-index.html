@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mobile Tennisgame</title>
+  <link rel="stylesheet" href="mobile-tennis-style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="panel score-panel">
+      <div class="player-box">
+        <span class="name" id="player1Label">Speler 1</span>
+        <strong class="points" id="player1Points">0</strong>
+        <span class="games" id="player1Games">Games: 0</span>
+      </div>
+      <div class="center-box">
+        <span class="center-label">Serve</span>
+        <strong class="serve" id="serverLabel">-</strong>
+        <button id="serveButton" type="button">Serve</button>
+      </div>
+      <div class="player-box">
+        <span class="name" id="player2Label">Speler 2</span>
+        <strong class="points" id="player2Points">0</strong>
+        <span class="games" id="player2Games">Games: 0</span>
+      </div>
+    </section>
+
+    <section class="court-shell">
+      <canvas id="gameCanvas" width="900" height="1360" aria-label="Mobiele tennisgame"></canvas>
+      <div class="status-flash hidden" id="statusFlash"></div>
+      <div class="touch-zone touch-zone-left" id="touchZoneLeft">
+        <span>Swipe speler 1</span>
+      </div>
+      <div class="touch-zone touch-zone-right" id="touchZoneRight">
+        <span>Swipe speler 2</span>
+      </div>
+    </section>
+
+    <section class="panel score-panel score-panel-bottom">
+      <div class="player-box">
+        <span class="name" id="player1LabelBottom">Speler 1</span>
+        <strong class="points" id="player1PointsBottom">0</strong>
+        <span class="games" id="player1GamesBottom">Games: 0</span>
+      </div>
+      <div class="center-box">
+        <span class="center-label">Stand</span>
+        <strong class="serve" id="pointSummary">0 - 0</strong>
+        <span class="games" id="serverLabelBottom">Serve: -</span>
+      </div>
+      <div class="player-box">
+        <span class="name" id="player2LabelBottom">Speler 2</span>
+        <strong class="points" id="player2PointsBottom">0</strong>
+        <span class="games" id="player2GamesBottom">Games: 0</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="overlay" id="startOverlay">
+    <form class="dialog" id="startForm">
+      <h1>Mobile Tennisgame</h1>
+      <p>Speel op mobiel door links en rechts te swipen. Speler 1 gebruikt links, speler 2 gebruikt rechts.</p>
+      <label for="player1Name">Naam speler 1</label>
+      <input id="player1Name" name="player1Name" type="text" maxlength="20" value="Speler 1" required>
+      <label for="player2Name">Naam speler 2</label>
+      <input id="player2Name" name="player2Name" type="text" maxlength="20" value="Speler 2" required>
+      <button type="submit">Start wedstrijd</button>
+    </form>
+  </div>
+
+  <div class="overlay hidden" id="winnerOverlay">
+    <div class="dialog">
+      <h2 id="winnerText">Winnaar</h2>
+      <p>Druk om opnieuw te spelen.</p>
+      <button id="restartButton" type="button">Nieuwe wedstrijd</button>
+    </div>
+  </div>
+
+  <script src="mobile-tennis-script.js"></script>
+</body>
+</html>

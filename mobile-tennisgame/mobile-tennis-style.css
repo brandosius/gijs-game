@@ -1,0 +1,214 @@
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  --bg-top: #4a1900;
+  --bg-bottom: #180900;
+  --panel: rgba(43, 16, 3, 0.86);
+  --court: #d56f1c;
+  --line: #fff1c8;
+  --accent: #ffe482;
+  --text: #fff8e8;
+  --shadow: rgba(0, 0, 0, 0.35);
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(255, 192, 111, 0.2), transparent 30%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+  color: var(--text);
+}
+
+.app {
+  width: min(100vw, 860px);
+  margin: 0 auto;
+  padding: max(10px, env(safe-area-inset-top)) 10px max(16px, env(safe-area-inset-bottom));
+}
+
+.panel {
+  background: var(--panel);
+  border: 3px solid #903a07;
+  border-radius: 18px;
+  box-shadow: 0 14px 28px var(--shadow);
+}
+
+.score-panel {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 12px;
+}
+
+.score-panel-bottom {
+  margin-top: 12px;
+}
+
+.player-box,
+.center-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.name,
+.center-label,
+.games {
+  font-size: 0.78rem;
+}
+
+.points,
+.serve {
+  font-size: 1.45rem;
+}
+
+#serveButton {
+  margin-top: 2px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 999px;
+  background: #ffe482;
+  color: #3f1801;
+  font: inherit;
+  font-weight: 700;
+}
+
+.court-shell {
+  position: relative;
+  margin-top: 12px;
+  border-radius: 24px;
+  padding: 8px;
+  background: linear-gradient(180deg, rgba(255, 192, 111, 0.16), rgba(39, 12, 1, 0.44));
+  box-shadow: 0 18px 34px var(--shadow);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  background: var(--court);
+  touch-action: none;
+}
+
+.touch-zone {
+  position: absolute;
+  top: 22px;
+  bottom: 22px;
+  width: 20%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  touch-action: none;
+  color: rgba(255, 248, 232, 0.72);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.touch-zone span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  padding: 12px 6px;
+  border-radius: 999px;
+  background: rgba(51, 19, 2, 0.18);
+}
+
+.touch-zone-left {
+  left: 14px;
+}
+
+.touch-zone-right {
+  right: 14px;
+}
+
+.status-flash {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-width: calc(100% - 48px);
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 3px solid #ffd188;
+  background: rgba(59, 20, 1, 0.9);
+  color: var(--accent);
+  text-align: center;
+  line-height: 1.5;
+  z-index: 3;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(20, 7, 0, 0.76);
+}
+
+.hidden,
+.overlay.hidden {
+  display: none;
+}
+
+.dialog {
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #8c3504, #622201);
+  border: 4px solid #ffc26a;
+  box-shadow: 0 20px 40px var(--shadow);
+}
+
+.dialog h1,
+.dialog h2,
+.dialog p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.dialog input,
+.dialog button {
+  font: inherit;
+  border: none;
+  border-radius: 12px;
+}
+
+.dialog input {
+  padding: 14px;
+}
+
+.dialog button {
+  padding: 14px;
+  background: #ffe482;
+  color: #3f1801;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .score-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .touch-zone {
+    width: 22%;
+  }
+}
