@@ -17,7 +17,6 @@
       <div class="center-box">
         <span class="center-label">Serve</span>
         <strong class="serve" id="serverLabel">-</strong>
-        <button id="serveButton" type="button">Serve</button>
       </div>
       <div class="player-box">
         <span class="name" id="player2Label">Speler 2</span>
@@ -27,13 +26,14 @@
     </section>
 
     <section class="court-shell">
-      <canvas id="gameCanvas" width="900" height="1360" aria-label="Mobiele tennisgame"></canvas>
+      <canvas id="gameCanvas" width="1360" height="820" aria-label="Mobiele tennisgame"></canvas>
+      <button id="serveButton" class="serve-button-floating" type="button">Serve</button>
       <div class="status-flash hidden" id="statusFlash"></div>
       <div class="touch-zone touch-zone-left" id="touchZoneLeft">
         <span>Swipe speler 1</span>
       </div>
       <div class="touch-zone touch-zone-right" id="touchZoneRight">
-        <span>Swipe speler 2</span>
+        <span>Swipe speler 2 of computer</span>
       </div>
     </section>
 
@@ -59,11 +59,11 @@
   <div class="overlay" id="startOverlay">
     <form class="dialog" id="startForm">
       <h1>Mobile Tennisgame</h1>
-      <p>Speel op mobiel door links en rechts te swipen. Speler 1 gebruikt links, speler 2 gebruikt rechts.</p>
+      <p>Speel liggend op mobiel. Swipe links voor speler 1 en rechts voor speler 2. Als speler 2 exact <strong>computer</strong> heet, speelt de computer mee.</p>
       <label for="player1Name">Naam speler 1</label>
       <input id="player1Name" name="player1Name" type="text" maxlength="20" value="Speler 1" required>
       <label for="player2Name">Naam speler 2</label>
-      <input id="player2Name" name="player2Name" type="text" maxlength="20" value="Speler 2" required>
+      <input id="player2Name" name="player2Name" type="text" maxlength="20" value="computer" required>
       <button type="submit">Start wedstrijd</button>
     </form>
   </div>

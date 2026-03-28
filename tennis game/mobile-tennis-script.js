@@ -50,7 +50,8 @@ let statusFlashTimeout = null;
 
 const state = {
   player1Name: "Speler 1",
-  player2Name: "Speler 2",
+  player2Name: "computer",
+  isComputerOpponent: true,
   server: 0,
   waitingForServe: true,
   matchOver: false,
@@ -179,6 +180,7 @@ function startServe() {
 }
 
 function movePaddle(index, clientY) {
+  if (index === 1 && state.isComputerOpponent) return;
   const rect = canvas.getBoundingClientRect();
   const relativeY = ((clientY - rect.top) / rect.height) * canvas.height;
   state.players[index].y = clamp(relativeY - paddle.height / 2, court.marginY, court.height - court.marginY - paddle.height);
@@ -196,6 +198,22 @@ function bindTouchZone(element, playerIndex) {
     event.preventDefault();
     movePaddle(playerIndex, event.clientY);
   });
+}
+
+function updateComputer() {
+  if (!state.isComputerOpponent || state.matchOver) return;
+
+  const target = state.waitingForServe
+    ? canvas.height / 2 - paddle.height / 2
+    : state.ball.y - paddle.height / 2;
+  const center = state.players[1].y + paddle.height / 2;
+  const diff = target - center;
+  const reaction = clamp(diff * (state.waitingForServe ? 0.09 : 0.14), -8.2, 8.2);
+  state.players[1].y = clamp(
+    state.players[1].y + reaction,
+    court.marginY,
+    court.height - court.marginY - paddle.height
+  );
 }
 
 function handleWallBounce() {
@@ -301,6 +319,7 @@ function render() {
 }
 
 function tick() {
+  updateComputer();
   updateBall();
   render();
   requestAnimationFrame(tick);
@@ -308,7 +327,8 @@ function tick() {
 
 function startGame(player1Name, player2Name) {
   state.player1Name = player1Name.trim() || "Speler 1";
-  state.player2Name = player2Name.trim() || "Speler 2";
+  state.player2Name = player2Name.trim() || "computer";
+  state.isComputerOpponent = state.player2Name === "computer";
   winnerOverlay.classList.add("hidden");
   startOverlay.classList.add("hidden");
   resetMatch();
