@@ -16,13 +16,6 @@ const player2Points = document.getElementById("player2Points");
 const player1Games = document.getElementById("player1Games");
 const player2Games = document.getElementById("player2Games");
 const serverLabel = document.getElementById("serverLabel");
-const player1LabelBottom = document.getElementById("player1LabelBottom");
-const player2LabelBottom = document.getElementById("player2LabelBottom");
-const player1PointsBottom = document.getElementById("player1PointsBottom");
-const player2PointsBottom = document.getElementById("player2PointsBottom");
-const player1GamesBottom = document.getElementById("player1GamesBottom");
-const player2GamesBottom = document.getElementById("player2GamesBottom");
-const serverLabelBottom = document.getElementById("serverLabelBottom");
 const pointSummary = document.getElementById("pointSummary");
 const touchZoneLeft = document.getElementById("touchZoneLeft");
 const touchZoneRight = document.getElementById("touchZoneRight");
@@ -96,15 +89,7 @@ function updateScoreboard() {
   player1Games.textContent = `Games: ${state.players[0].games}`;
   player2Games.textContent = `Games: ${state.players[1].games}`;
   serverLabel.textContent = server;
-
-  player1LabelBottom.textContent = state.player1Name;
-  player2LabelBottom.textContent = state.player2Name;
-  player1PointsBottom.textContent = p1;
-  player2PointsBottom.textContent = p2;
-  player1GamesBottom.textContent = `Games: ${state.players[0].games}`;
-  player2GamesBottom.textContent = `Games: ${state.players[1].games}`;
   pointSummary.textContent = `${p1} - ${p2}`;
-  serverLabelBottom.textContent = `Serve: ${server}`;
 }
 
 function showStatusFlash(message, duration = 1800) {

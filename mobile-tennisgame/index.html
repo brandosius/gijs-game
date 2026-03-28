@@ -8,25 +8,25 @@
 </head>
 <body>
   <main class="app">
-    <section class="panel score-panel">
-      <div class="player-box">
-        <span class="name" id="player1Label">Speler 1</span>
-        <strong class="points" id="player1Points">0</strong>
-        <span class="games" id="player1Games">Games: 0</span>
-      </div>
-      <div class="center-box">
-        <span class="center-label">Serve</span>
-        <strong class="serve" id="serverLabel">-</strong>
-      </div>
-      <div class="player-box">
-        <span class="name" id="player2Label">Speler 2</span>
-        <strong class="points" id="player2Points">0</strong>
-        <span class="games" id="player2Games">Games: 0</span>
-      </div>
-    </section>
-
     <section class="court-shell">
       <canvas id="gameCanvas" width="1360" height="820" aria-label="Mobiele tennisgame"></canvas>
+      <div class="court-hud">
+        <div class="hud-player hud-player-left">
+          <span class="hud-name" id="player1Label">Speler 1</span>
+          <strong class="hud-points" id="player1Points">0</strong>
+          <span class="hud-games" id="player1Games">Games: 0</span>
+        </div>
+        <div class="hud-center">
+          <span class="hud-serve-label">Serve</span>
+          <strong class="hud-server" id="serverLabel">-</strong>
+          <span class="hud-summary" id="pointSummary">0 - 0</span>
+        </div>
+        <div class="hud-player hud-player-right">
+          <span class="hud-name" id="player2Label">Speler 2</span>
+          <strong class="hud-points" id="player2Points">0</strong>
+          <span class="hud-games" id="player2Games">Games: 0</span>
+        </div>
+      </div>
       <button id="serveButton" class="serve-button-floating" type="button">Serve</button>
       <div class="status-flash hidden" id="statusFlash"></div>
       <div class="touch-zone touch-zone-left" id="touchZoneLeft">
@@ -37,23 +37,6 @@
       </div>
     </section>
 
-    <section class="panel score-panel score-panel-bottom">
-      <div class="player-box">
-        <span class="name" id="player1LabelBottom">Speler 1</span>
-        <strong class="points" id="player1PointsBottom">0</strong>
-        <span class="games" id="player1GamesBottom">Games: 0</span>
-      </div>
-      <div class="center-box">
-        <span class="center-label">Stand</span>
-        <strong class="serve" id="pointSummary">0 - 0</strong>
-        <span class="games" id="serverLabelBottom">Serve: -</span>
-      </div>
-      <div class="player-box">
-        <span class="name" id="player2LabelBottom">Speler 2</span>
-        <strong class="points" id="player2PointsBottom">0</strong>
-        <span class="games" id="player2GamesBottom">Games: 0</span>
-      </div>
-    </section>
   </main>
 
   <div class="overlay" id="startOverlay">
